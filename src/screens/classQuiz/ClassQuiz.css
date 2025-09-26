@@ -1,0 +1,54 @@
+.classQuiz {
+    padding: 20px;
+}
+
+.quizInput {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.quizInput input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.quizInput button {
+    padding: 8px 16px;
+    border: none;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.quizList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quizCard {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.answersList {
+    margin-top: 8px;
+    padding-left: 16px;
+}
+
+.answerCard {
+    margin-bottom: 4px;
+}
+
+.answerInput input {
+    width: 100%;
+    padding: 4px 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}

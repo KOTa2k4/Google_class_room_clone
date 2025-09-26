@@ -1,0 +1,65 @@
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.home__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.home__image {
+    width: 150px;
+    margin-bottom: 24px;
+}
+
+.home__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 250px;
+}
+
+.home__form input {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.home__btn {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1976d2;
+    color: white;
+    cursor: pointer;
+}
+
+.home__divider {
+    margin: 16px 0;
+    font-weight: bold;
+}
+
+.home__googleBtn {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #db4437;
+    color: white;
+    cursor: pointer;
+    width: 250px;
+}
+
+.home__error {
+    color: red;
+    margin-top: 12px;
+    text-align: center;
+}

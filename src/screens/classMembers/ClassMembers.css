@@ -1,0 +1,27 @@
+.classMembers {
+    padding: 20px;
+}
+
+.membersList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.memberCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.memberCard img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
