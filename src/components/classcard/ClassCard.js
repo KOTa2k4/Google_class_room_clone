@@ -1,6 +1,5 @@
 import { IconButton } from "@mui/material";
 import { AssignmentIndOutlined, FolderOpenOutlined } from "@mui/icons-material";
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./ClassCard.css";
 

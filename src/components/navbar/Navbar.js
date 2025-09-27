@@ -1,22 +1,19 @@
 import { Avatar, IconButton, MenuItem, Menu } from "@mui/material";
 import { Add, Apps, Menu as MenuIcon, Group, Feed, QuestionAnswer, Quiz } from "@mui/icons-material";
-import { useState } from "react";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { auth, logout } from "../../firebase";
-import { useRecoilState } from "recoil";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import "./Navbar.css";
-import { createDialogAtom, joinDialogAtom } from "../../utils/atoms";
 import CreateClass from "../creatClass/CreatClass";
 import JoinClass from "../joinClass/JoinClass";
+import { AuthContext } from "../../context/authContext/AuthContext";
+import { logout } from "../../context/authContext/AuthAction";
 
 function Navbar({ currentClass }) {
-    const [user] = useAuthState(auth);
+    const { user } = useContext(AuthContext);
     const [anchorEl, setAnchorEl] = useState(null);
     const [classMenuAnchor, setClassMenuAnchor] = useState(null);
-    const [createOpened, setCreateOpened] = useRecoilState(createDialogAtom);
-    const [joinOpened, setJoinOpened] = useRecoilState(joinDialogAtom);
+    const { dispatch } = useContext(AuthContext)
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -38,6 +35,11 @@ function Navbar({ currentClass }) {
     const handleClassMenuClose = () => {
         setClassMenuAnchor(null);
     };
+
+    const handleLogout = () => {
+        dispatch(logout());
+        navigate("/login");
+    }
 
     return (
         <>
@@ -73,7 +75,7 @@ function Navbar({ currentClass }) {
                     >
                         <MenuItem
                             onClick={() => {
-                                setCreateOpened(true);
+                                //setCreateOpened(true);
                                 handleClose();
                             }}
                         >
@@ -81,7 +83,7 @@ function Navbar({ currentClass }) {
                         </MenuItem>
                         <MenuItem
                             onClick={() => {
-                                setJoinOpened(true);
+                                //setJoinOpened(true);
                                 handleClose();
                             }}
                         >
@@ -141,7 +143,7 @@ function Navbar({ currentClass }) {
                     )}
 
                     {/* Avatar Logout */}
-                    <IconButton onClick={logout}>
+                    <IconButton onClick={handleLogout} >
                         <Avatar src={user?.photoURL} />
                     </IconButton>
                 </div>

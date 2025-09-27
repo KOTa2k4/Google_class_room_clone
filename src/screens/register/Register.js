@@ -1,31 +1,28 @@
-import "./Home.css";
-import { signInWithGoogle, auth } from "../../firebase";
+import axios from "axios";
+import { register } from "../../context/authContext/apiCalls";
+import "./Register.css";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { useContext, useEffect, useState } from "react";
-import { useRecoilState } from "recoil";
-import { userAtom } from "../../utils/atoms"
+
 
 export default function Home() {
-    const [user, loading, error] = useAuthState(auth);
-    const navigate = useNavigate();
-    //const { user } = useContext(AuthContext);
 
-    // State form
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [loginError, setLoginError] = useState("")
+    const [full_name, setFull_name] = useState("")
+    const navigate = useNavigate()
 
-
-    useEffect(() => {
-        if (loading) return;
-        if (user) navigate(`/dashboard`);
-    }, [loading, user]);
-
-    const handleEmailLogin = async (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-
+        try {
+            await register({ email, password, full_name });
+            navigate("/login");
+        } catch (err) {
+            alert(err.response?.data?.data?.detail || "Đăng ký thất bại");
+        }
     };
+
+
 
     return (
         <div className="home">
@@ -36,7 +33,14 @@ export default function Home() {
                     className="home__image"
                 />
 
-                <form className="home__form" >
+                <form className="home__form" onSubmit={handleSubmit} >
+                    <input
+                        type="text"
+                        placeholder="Full name"
+                        value={full_name}
+                        onChange={(e) => setFull_name(e.target.value)}
+                        required
+                    />
                     <input
                         type="email"
                         placeholder="Email"
@@ -51,20 +55,10 @@ export default function Home() {
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
-                    <button type="submit" className="home__btn">
-                        Login
+                    <button type="submit" className="home__btn" >
+                        Register
                     </button>
                 </form>
-
-                <div className="home__divider">OR</div>
-
-                <button className="home__googleBtn" onClick={signInWithGoogle}>
-                    Login with Google
-                </button>
-
-                {error && <p className="home__error">{error.message}</p>}
-
-
             </div>
         </div>
     );

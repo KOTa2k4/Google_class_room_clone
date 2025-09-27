@@ -1,29 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { doc, onSnapshot } from "firebase/firestore";
-import { db } from "../../firebase";
+import { useState } from "react";
 import "./ClassMembers.css";
 
 function ClassMembers() {
-    const { id } = useParams();
-    const navigate = useNavigate();
     const [members, setMembers] = useState([]);
     const [className, setClassName] = useState("");
-
-    useEffect(() => {
-        const classRef = doc(db, "classes", id);
-        const unsubscribe = onSnapshot(classRef, (snapshot) => {
-            if (!snapshot.exists()) {
-                navigate("/", { replace: true });
-                return;
-            }
-            const data = snapshot.data();
-            setClassName(data.name);
-            setMembers(data.members || []);
-        });
-
-        return () => unsubscribe();
-    }, [id, navigate]);
 
     return (
         <div className="classMembers">

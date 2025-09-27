@@ -1,7 +1,7 @@
 import { IconButton } from "@mui/material";
 import { Menu, MoreVert } from "@mui/icons-material";
-import React from "react";
 import "./Announcement.css";
+
 function Announcement({ image, name, date, content, authorId }) {
     return (
         <div className="announcement">

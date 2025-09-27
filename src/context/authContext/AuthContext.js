@@ -2,11 +2,22 @@ import AuthReducer from "./AuthReducer";
 import { createContext, useEffect } from "react";
 import { useReducer } from "react"
 
+let user = null;
+const storedUser = localStorage.getItem("user");
+if (storedUser) {
+    try {
+        user = JSON.parse(storedUser);
+    } catch (err) {
+        console.error("Failed to parse user from localStorage:", err);
+    }
+}
+
 const INITIAL_STATE = {
-    user: JSON.parse(localStorage.getItem("user")) || null,
-    isFetching: false, // Trạng thái đăng nhập
-    error: false, //Trạng thái lỗi
+    user: user,
+    isFetching: false,
+    error: false,
 };
+
 
 export const AuthContext = createContext(INITIAL_STATE);
 
